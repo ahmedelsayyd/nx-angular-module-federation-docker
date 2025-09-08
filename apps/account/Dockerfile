@@ -7,20 +7,14 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY nx.json tsconfig.base.json ./
 
-# Copy shared libraries first
-# COPY libs/ ./libs/
+Copy shared libraries first
+COPY libs/ ./libs/
 
 # Copy account app
 COPY apps/account/ ./apps/account/
 
 # Install dependencies
 RUN npm ci --legacy-peer-deps
-
-# Build shared libraries
-# RUN npx nx build shared-ui-components --configuration=production
-# RUN npx nx build shared-models --configuration=production
-# RUN npx nx build shared-services --configuration=production
-# RUN npx nx build shared-utils --configuration=production
 
 # Build account application
 RUN npx nx build account --configuration=production
