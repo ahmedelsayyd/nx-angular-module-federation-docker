@@ -1,5 +1,5 @@
 # Dockerfile for shell (Host) Application
-FROM node:20-alpine AS base
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
@@ -7,24 +7,15 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY nx.json tsconfig.base.json ./
 
+# Copy shared libraries first
+COPY libs/ ./libs/
+
+COPY apps/shell/ ./apps/shell/
+
 # Install dependencies
 RUN npm ci --legacy-peer-deps
 
-# Build agent app
-FROM base AS agent-builder
-COPY apps/agent/ ./apps/agent/
-RUN npx nx build agent --configuration=production
-
-# Build account app
-FROM base AS account-builder
-COPY apps/account/ ./apps/account/
-RUN npx nx build account --configuration=production
-
-# Build shell app
-FROM base AS shell-builder
-COPY apps/shell/ ./apps/shell/
-COPY apps/agent/ ./apps/agent/
-COPY apps/account/ ./apps/account/
+# Build shell app (host)
 RUN npx nx build shell --configuration=production
 
 # Production stage - serve static files
@@ -36,7 +27,7 @@ WORKDIR /app
 RUN npm install -g serve
 
 # Copy built application
-COPY --from=shell-builder /app/dist/apps/shell ./dist
+COPY --from=builder /app/dist/apps/shell ./dist
 
 EXPOSE 4200
 

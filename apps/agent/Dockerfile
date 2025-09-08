@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY nx.json tsconfig.base.json ./
 
-Copy shared libraries first
+# Copy shared libraries first
 COPY libs/ ./libs/
 
 # Copy agent app
