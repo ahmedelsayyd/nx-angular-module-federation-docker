@@ -8,7 +8,7 @@ COPY package.json package-lock.json ./
 COPY nx.json tsconfig.base.json ./
 
 # Copy shared libraries first
-# COPY libs/ ./libs/
+COPY libs/ ./libs/
 
 # Copy account app
 COPY apps/account/ ./apps/account/
@@ -16,27 +16,24 @@ COPY apps/account/ ./apps/account/
 # Install dependencies
 RUN npm ci --legacy-peer-deps
 
-# Build shared libraries
-# RUN npx nx build shared-ui-components --configuration=production
-# RUN npx nx build shared-models --configuration=production
-# RUN npx nx build shared-services --configuration=production
-# RUN npx nx build shared-utils --configuration=production
+# Note: Shared libraries are consumed as TypeScript source files, no build needed
 
 # Build account application
 RUN npx nx build account --configuration=production
 
-# Production stage - serve static files
-FROM node:20-alpine
+# Production stage - serve with Nginx
+FROM nginx:alpine
 
-WORKDIR /app
-
-# Install a simple static file server
-RUN npm install -g serve
+# Copy custom nginx configuration
+COPY apps/account/nginx.conf /etc/nginx/nginx.conf
 
 # Copy built application
-COPY --from=builder /app/dist/apps/account ./dist
+COPY --from=builder /app/dist/apps/account /usr/share/nginx/html
 
-EXPOSE 4202
+# Create log directory
+RUN mkdir -p /var/log/nginx
 
-# Serve the static files with CORS headers
-CMD ["serve", "-s", "dist", "-l", "4202", "--cors"]
+EXPOSE 80
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

@@ -15,6 +15,15 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@angular-monorepo-nx-workspace/assets": [
+        "libs/shared/assets/src/index.ts"
+      ],
+      "@angular-monorepo-nx-workspace/ui-components": [
+        "libs/shared/ui-components/src/index.ts"
+      ],
+      "@angular-monorepo-nx-workspace/ui-pipes": [
+        "libs/shared/ui-pipes/src/index.ts"
+      ],
       "account/Routes": ["apps/account/src/app/remote-entry/entry.routes.ts"],
       "agent/Routes": ["apps/agent/src/app/remote-entry/entry.routes.ts"]
     }

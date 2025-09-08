@@ -8,7 +8,7 @@ COPY package.json package-lock.json ./
 COPY nx.json tsconfig.base.json ./
 
 # Copy shared libraries first
-# COPY libs/ ./libs/
+COPY libs/ ./libs/
 
 # Copy agent app
 COPY apps/agent/ ./apps/agent/
@@ -16,27 +16,24 @@ COPY apps/agent/ ./apps/agent/
 # Install dependencies
 RUN npm ci --legacy-peer-deps
 
-# Build shared libraries
-# RUN npx nx build shared-ui-components --configuration=production
-# RUN npx nx build shared-models --configuration=production
-# RUN npx nx build shared-services --configuration=production
-# RUN npx nx build shared-utils --configuration=production
+# Note: Shared libraries are consumed as TypeScript source files, no build needed
 
 # Build agent application
 RUN npx nx build agent --configuration=production
 
-# Production stage - serve static files
-FROM node:20-alpine
+# Production stage - serve with Nginx
+FROM nginx:alpine
 
-WORKDIR /app
-
-# Install a simple static file server
-RUN npm install -g serve
+# Copy custom nginx configuration
+COPY apps/agent/nginx.conf /etc/nginx/nginx.conf
 
 # Copy built application
-COPY --from=builder /app/dist/apps/agent ./dist
+COPY --from=builder /app/dist/apps/agent /usr/share/nginx/html
 
-EXPOSE 4201
+# Create log directory
+RUN mkdir -p /var/log/nginx
 
-# Serve the static files with CORS headers
-CMD ["serve", "-s", "dist", "-l", "4201", "--cors"]
+EXPOSE 80
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

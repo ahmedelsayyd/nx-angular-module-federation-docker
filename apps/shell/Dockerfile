@@ -10,35 +10,27 @@ COPY nx.json tsconfig.base.json ./
 # Install dependencies
 RUN npm ci --legacy-peer-deps
 
-# Build agent app
-FROM base AS agent-builder
-COPY apps/agent/ ./apps/agent/
-RUN npx nx build agent --configuration=production
+# Copy shared libraries first
+COPY libs/ ./libs/
 
-# Build account app
-FROM base AS account-builder
-COPY apps/account/ ./apps/account/
-RUN npx nx build account --configuration=production
-
-# Build shell app
+# Build shell app (host)
 FROM base AS shell-builder
 COPY apps/shell/ ./apps/shell/
-COPY apps/agent/ ./apps/agent/
-COPY apps/account/ ./apps/account/
 RUN npx nx build shell --configuration=production
 
-# Production stage - serve static files
-FROM node:20-alpine
+# Production stage - serve with Nginx
+FROM nginx:alpine
 
-WORKDIR /app
-
-# Install a simple static file server
-RUN npm install -g serve
+# Copy custom nginx configuration
+COPY apps/shell/nginx.conf /etc/nginx/nginx.conf
 
 # Copy built application
-COPY --from=shell-builder /app/dist/apps/shell ./dist
+COPY --from=shell-builder /app/dist/apps/shell /usr/share/nginx/html
 
-EXPOSE 4200
+# Create log directory
+RUN mkdir -p /var/log/nginx
 
-# Serve the static files
-CMD ["serve", "-s", "dist", "-l", "4200"]
+EXPOSE 80
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

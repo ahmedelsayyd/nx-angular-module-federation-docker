@@ -2,7 +2,22 @@
   "name": "@angular-monorepo-nx-workspace/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "docker:build:agent": "docker build -f apps/agent/Dockerfile -t agent-app .",
+    "docker:build:account": "docker build -f apps/account/Dockerfile -t account-app .",
+    "docker:build:shell": "docker build -f apps/shell/Dockerfile -t shell-app .",
+    "docker:build:all": "npm run docker:build:agent && npm run docker:build:account && npm run docker:build:shell",
+    "docker:run:agent": "docker run -d --name agent-container -p 4201:80 agent-app",
+    "docker:run:account": "docker run -d --name account-container -p 4202:80 account-app",
+    "docker:run:shell": "docker run -d --name shell-container -p 4200:80 shell-app",
+    "docker:run:all": "npm run docker:run:agent && npm run docker:run:account && npm run docker:run:shell",
+    "docker:stop:all": "docker stop agent-container account-container shell-container",
+    "docker:rm:all": "docker rm agent-container account-container shell-container",
+    "docker:clean": "npm run docker:stop:all && npm run docker:rm:all",
+    "dev:shell": "npx nx serve shell",
+    "dev:agent": "npx nx serve agent",
+    "dev:account": "npx nx serve account"
+  },
   "private": true,
   "dependencies": {
     "@angular/animations": "~18.2.0",
