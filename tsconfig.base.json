@@ -18,6 +18,9 @@
       "@angular-monorepo-nx-workspace/assets": [
         "libs/shared/assets/src/index.ts"
       ],
+      "@angular-monorepo-nx-workspace/tailwind-preset": [
+        "libs/shared/tailwind-preset/src/index.ts"
+      ],
       "@angular-monorepo-nx-workspace/ui-components": [
         "libs/shared/ui-components/src/index.ts"
       ],
