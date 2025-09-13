@@ -16,7 +16,7 @@ COPY libs/ ./libs/
 # Build shell app (host)
 FROM base AS shell-builder
 COPY apps/shell/ ./apps/shell/
-RUN npx nx build shell --configuration=production
+RUN npx nx build shell --configuration=production --verbose
 
 # Production stage - serve with Nginx
 FROM nginx:alpine

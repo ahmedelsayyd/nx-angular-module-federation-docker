@@ -14,10 +14,7 @@ const config: ModuleFederationConfig = {
    * declare module 'my-external-remote';
    *
    */
-  remotes: [
-    ['agent', 'http://localhost:4201/remoteEntry.js'],
-    ['account', 'http://localhost:4202/remoteEntry.js'],
-  ],
+  remotes: ['agent', 'account'],
 };
 
 export default config;

@@ -6,7 +6,9 @@ import { CardComponent } from '@angular-monorepo-nx-workspace/ui-components';
   standalone: true,
   imports: [CardComponent],
   template: ` <div class="font-mono">
-    <h1>Agent</h1>
+    <div class="flex flex-wrap w-[200px]">
+      <h1 class="text-5xl font-bold p-5  m-20  border-8 h-[60px]">Agent</h1>
+    </div>
 
     <main
       class="max-w-xl md:max-w-2xl lg:max-w-6xl mx-auto py-xl px-md md:px-xl grid grid-cols-1 gap-md md:grid-cols-2 lg:grid-cols-3"
@@ -31,7 +33,7 @@ import { CardComponent } from '@angular-monorepo-nx-workspace/ui-components';
       </angular-tailwind-nx-card>
     </main>
   </div>`,
-  styles: [],
+  styleUrl: './entry.component.css',
   encapsulation: ViewEncapsulation.None,
 })
 export class NxWelcomeComponent {}

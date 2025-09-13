@@ -8,7 +8,7 @@ module.exports = {
   content: [
     join(__dirname, 'src/**/!(*.stories|*.spec).{ts,html}'),
     ...createGlobPatternsForDependencies(__dirname),
-    ...createGlobPatternsForDependencies(__dirname, './apps/agent'),
-    ...createGlobPatternsForDependencies(__dirname, './apps/account'),
+    join(__dirname, '../shell/src/**/*.{html,ts}'),
+    join(__dirname, '../account/src/**/*.{html,ts}'),
   ],
 };

@@ -1,13 +1,13 @@
 .card {
   @apply h-full flex flex-col p-lg shadow-md hover:shadow-lg;
 
-  background-color: red;
+  background-color: theme('colors.secondary.light');
 }
 
 .card-title {
   @apply text-lg font-bold;
 
-  padding-bottom: green;
+  padding-bottom: theme('spacing.md');
 }
 
 .card-content {
